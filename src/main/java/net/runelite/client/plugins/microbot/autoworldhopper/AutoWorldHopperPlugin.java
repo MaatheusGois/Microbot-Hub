@@ -112,6 +112,7 @@ public class AutoWorldHopperPlugin extends Plugin {
         if (gameStateChanged.getGameState() == GameState.LOGGED_IN) {
             // Reset timers when logging in
             worldHopScript.resetTimers();
+            worldHopScript.resume();
         } else if (gameStateChanged.getGameState() == GameState.LOGIN_SCREEN) {
             // Stop script when logged out
             worldHopScript.pause();

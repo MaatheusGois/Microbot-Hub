@@ -14,12 +14,10 @@ import groovy.json.JsonOutput
 apply from: 'gradle/project-config.gradle'
 apply from: 'gradle/plugin-utils.gradle'
 
-// Java toolchain configuration
+// Java toolchain configuration (using system Java)
 java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(project.ext.TARGET_JDK_VERSION)
-        vendor = JvmVendorSpec."${project.ext.JDK_VENDOR}"
-    }
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
 }
 
 idea {
